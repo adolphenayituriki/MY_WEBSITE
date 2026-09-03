@@ -115,6 +115,13 @@ export default function Projects() {
               <span className="project-modal-category">{selectedProject.category}</span>
               <h3 className="project-modal-title">{selectedProject.title}</h3>
               <p className="project-modal-desc">{selectedProject.desc}</p>
+              {selectedProject.details && selectedProject.details.length > 0 && (
+                <ul className="project-modal-details">
+                  {selectedProject.details.map((d, i) => (
+                    <li key={i}>{d}</li>
+                  ))}
+                </ul>
+              )}
               <div className="project-modal-tags">
                 {(selectedProject.tags || []).map((tag, j) => (
                   <span className="project-modal-tag" key={j}>{tag}</span>

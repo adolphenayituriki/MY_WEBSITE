@@ -2235,6 +2235,31 @@ section {
   margin: 0 0 14px;
 }
 
+.project-modal-details {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+}
+
+.project-modal-details li {
+  font-size: 0.78rem;
+  color: var(--text-secondary, #555);
+  line-height: 1.5;
+  padding: 4px 0 4px 16px;
+  position: relative;
+}
+
+.project-modal-details li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
 .project-modal-tags {
   display: flex;
   flex-wrap: wrap;

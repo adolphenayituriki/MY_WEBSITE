@@ -79,12 +79,23 @@
       "desc": "Lash and brow company. Book your appointment online.",
       "category": "Websites",
       "tags": [
+        "React",
         "Node.js",
-        "React"
+        "Express",
+        "MongoDB"
       ],
       "liveUrl": "https://www.extremebeautyrw.com/",
       "githubUrl": "https://github.com/adolphenayituriki/ExtremeBeauty_E-Booking-Website",
-      "img": "/images/Extreme Beauty Lashes & Brows.png"
+      "img": "/images/Extreme Beauty Lashes & Brows.png",
+      "details": [
+        "Full-stack booking platform for a professional lash & brow studio in Nyarutarama, Kigali",
+        "Frontend: React 18, React Router v6, React Toastify",
+        "Backend: Node.js, Express 4, Mongoose 8, MongoDB Atlas",
+        "Features: service browsing, online booking, appointment tracking by reference code",
+        "Admin panel for managing bookings, messages, services, and site content",
+        "Contact form with Google Maps embed and booking confirmation emails",
+        "Black & white theme with gold accents, Playfair Display & Open Sans fonts"
+      ]
     },
     {
       "id": 1,
@@ -96,7 +107,16 @@
         "E-commerce"
       ],
       "liveUrl": "https://kainafresh.rw",
-      "img": "/images/Kainafresh E-commerce website.jpg"
+      "img": "/images/Kainafresh E-commerce website.jpg",
+      "details": [
+        "Full e-commerce platform for Kainafresh Ltd, a farm on 12 hectares in Rwamagana, Rwanda",
+        "Products: Hass & Fuerte avocados, sweet pineapples (Inanasi), French beans, and more",
+        "Features: product catalog, shopping cart, wholesale ordering, export inquiry system",
+        "Built with WordPress and WooCommerce for secure online transactions",
+        "Farm-direct supply chain. Grow, harvest, pack, and deliver with full quality control",
+        "Export-ready: professional packing, cold chain logistics, international documentation",
+        "Contact: sales@kainafresh.rw | exports@kainafresh.rw | +250 788 721 238"
+      ]
     },
     {
       "id": 10,
@@ -104,24 +124,43 @@
       "desc": "Turn course notes into Quiz, Test, Exam, and Homework-ready papers with AI. Upload a document and get a complete assessment with answer key and explanations in seconds.",
       "category": "Web Apps",
       "tags": [
-        "AI-Powered",
-        "Assessment Generator"
+        "React",
+        "Node.js",
+        "MongoDB",
+        "AI-Powered"
       ],
       "liveUrl": "https://fast-eduai.vercel.app",
       "githubUrl": "https://github.com/adolphenayituriki/AI-ASSESSMENT-GENERATOR",
-      "img": "/images/DuFast EduAi AI-powered assessment generator.png"
+      "img": "/images/DuFast EduAi AI-powered assessment generator.png",
+      "details": [
+        "Upload a course document (PDF, DOCX, TXT) and get a complete assessment in under a minute",
+        "Supports Quiz, Exam, Exercise, and Homework formats with answer keys and explanations",
+        "AI provider pipeline: Gemini → OpenAI-compatible → offline fallback (never fails)",
+        "Built for Rwanda's education system. Class levels from Nursery to University",
+        "Topic focus: select specific chapters, set per-question limits per topic",
+        "Visual questions: AI generates draw-and-label diagrams and graphs for visual subjects",
+        "Download as student paper (PDF), marking guide (PDF), or CSV",
+        "Frontend: React 18 + Vite + Tailwind CSS | Backend: Node.js + Express + MongoDB"
+      ]
     },
     {
       "id": 3,
       "title": "Rwanda ICT Chamber Website Redesign",
-      "desc": "Rwanda ICT Chamber Website redesign project.",
+      "desc": "Modern, user-friendly website for the Rwanda ICT Chamber reflecting the organization's mission and values.",
       "category": "Websites",
       "tags": [
         "WordPress",
         "UI/UX"
       ],
       "liveUrl": "https://ict.redp.rw/",
-      "img": "/images/Rwanda ICT Chamber Website redesign.jpg"
+      "img": "/images/Rwanda ICT Chamber Website redesign.jpg",
+      "details": [
+        "Complete website redesign for the Rwanda ICT Chamber of Commerce",
+        "Built with WordPress for easy content management by the organization",
+        "Modern, responsive design with news updates, member resources, and events",
+        "Improved navigation, accessibility, and visual branding",
+        "Showcases the Chamber's mission to grow Rwanda's ICT sector"
+      ]
     },
     {
       "id": 5,
@@ -132,70 +171,122 @@
         "React",
         "Node.js",
         "Express",
-        "Tailwind CSS"
+        "MongoDB"
       ],
       "liveUrl": "https://computer-support-ict.vercel.app/",
       "githubUrl": "https://github.com/adolphenayituriki/Computer-Support-iCT-",
-      "img": "/images/computer support.jpg"
+      "img": "/images/computer support.jpg",
+      "details": [
+        "Full-stack platform for managing computer support requests and team-based beneficiary assistance",
+        "Support Tickets: submit, track, and resolve technical issues with status updates",
+        "Suggestions system: propose new services, discuss with the team",
+        "Real-time messaging with support staff",
+        "Team dashboard: manage beneficiaries, view assigned tickets, track resolution progress",
+        "Admin panel with full CRUD for users, tickets, news, courses, and testimonials",
+        "News & Courses: public pages for announcements and educational content",
+        "Auth: JWT login, registration, password reset, team applications"
+      ]
     },
     {
       "id": 7,
-      "title": "MindSpace (A mental health support platform for Rwandans)",
-      "desc": "Making mental health support accessible, stigma-free, and culturally grounded for every Rwandan — regardless of income, location, or background. Presented at Rwanda ICT Chamber on 29 May 2026.",
+      "title": "MindSpace (Mental Health Support Platform)",
+      "desc": "AI-powered mental health companion built for Rwanda, in Kinyarwanda and English. Free and anonymous by default.",
       "category": "Web Apps",
       "tags": [
         "React",
         "Node.js",
         "MongoDB",
-        "Mental Health"
+        "Socket.io"
       ],
       "liveUrl": "https://mindspace-mentalhealth-system.vercel.app/",
       "githubUrl": "https://github.com/adolphenayituriki/MindSpace-MentalHealth-System",
-      "img": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer (2).jpg"
+      "img": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer (2).jpg",
+      "details": [
+        "AI companion: 24/7 emotionally intelligent chat in Kinyarwanda & English with crisis detection",
+        "Guided journaling with culturally relevant prompts and AI reflections",
+        "Peer communities: anonymous topic groups (Anxiety, Grief, PTSD, Burnout) moderated by counselors",
+        "Mood tracking: daily 5-point scale, visual calendar, streak tracking, weekly AI insights",
+        "Async counseling: message licensed counselors with no booking required",
+        "Crisis resources: verified Rwandan NGOs, health centers, tap-to-call hotlines",
+        "Built to address Rwanda's gap: 18.6% face mental health conditions, ~18 psychiatrists for 14M+ people",
+        "Presented at Rwanda ICT Chamber on 29 May 2026 | Team: Mugabo Hussein & Nayituriki Adolphe"
+      ]
     },
     {
       "id": 9,
-      "title": "E-Booking System (Website and Template for E-Booking)",
+      "title": "E-Booking System",
       "desc": "Online booking system for Akarabo Hotel & Spa in Kigali, Rwanda. Let customers reserve rooms and services easily.",
       "category": "Web Apps",
       "tags": [
-        "Full-Stack",
+        "React",
+        "Node.js",
         "Booking System"
       ],
       "liveUrl": "https://e-booking-system.vercel.app/",
       "githubUrl": "https://github.com/adolphenayituriki/EBooking-System",
-      "img": "/images/E-Booking System  _Business_Hotel or Any.jpg"
+      "img": "/images/E-Booking System  _Business_Hotel or Any.jpg",
+      "details": [
+        "Full-stack e-booking system for hotels, spas, and service businesses",
+        "Deployed for Akarabo Hotel & Spa, luxury hospitality in Kigali",
+        "Frontend: React | Backend: Node.js + Express | Database: MongoDB",
+        "Features: service browsing, date/time selection, booking confirmation",
+        "Booking reference tracking for customers to check appointment status",
+        "Admin dashboard for managing bookings, services, and availability",
+        "Responsive design — works on mobile, tablet, and desktop"
+      ]
     },
     {
       "id": 8,
       "title": "Relax Media Earn Promotion",
-      "desc": "A platform for media earn promotions and advertising.",
+      "desc": "YouTube watch-to-earn platform. Earn RFW tokens by watching videos from curated playlists.",
       "category": "Web Apps",
       "tags": [
         "React",
-        "Node.js"
+        "Node.js",
+        "MongoDB",
+        "YouTube API"
       ],
       "liveUrl": "https://relaxmedia-earnpromotion.vercel.app/",
       "githubUrl": "https://github.com/adolphenayituriki/RelaxMedia-EarnPromotion",
-      "img": "/images/Relax Media Earn Promotion.png"
+      "img": "/images/Relax Media Earn Promotion.png",
+      "details": [
+        "Full-stack YouTube watch-to-earn platform — earn RFW (Relax Media Frank) tokens",
+        "YouTube IFrame API: plays curated playlists, tracks unique watch seconds, detects skips",
+        "Tiered earning system: Starter → Bronze → Silver (100 RFW/hour)",
+        "First-to-watch rewards: +2.5 RFW bonus for being first to like/subscribe on a video",
+        "Withdrawal system: min 500 RFW, admin-approved payouts with fee structure",
+        "Email verification with 6-digit OTP via Nodemailer (Gmail SMTP)",
+        "Admin dashboard: full CRUD over users, videos, comments, rewards, withdrawals",
+        "Frontend: React 19 + Vite | Backend: Express + MongoDB | Swagger API docs"
+      ]
     },
     {
       "id": 2,
       "title": "Digital Tracking for Health Transparency",
-      "desc": "Digital tracking platform for food aid transparency in Rwanda — track deliveries, verify aid, and report issues across 30 districts.",
+      "desc": "Digital tracking platform for food aid transparency in Rwanda. Track deliveries, verify aid, and report issues across 30 districts.",
       "category": "Systems",
       "tags": [
         "React",
-        "Node.js"
+        "Node.js",
+        "MongoDB"
       ],
       "liveUrl": "https://aidtransparency.netlify.app/",
       "githubUrl": "https://github.com/adolphenayituriki/Digital-Tracking-Solution-for-Health-Service-Transparency-System2-main",
-      "img": "/images/Digital tracking for health transparency .jpg"
+      "img": "/images/Digital tracking for health transparency .jpg",
+      "details": [
+        "Tracks food aid deliveries to vulnerable children across 30 districts in Rwanda",
+        "Transparent tracking: every delivery logged with timestamp, geotag, and recipient",
+        "Citizen & leader dashboards: verify aid, report issues, track resolution status",
+        "Stats: 50,000+ meals delivered, 15,000+ people helped, 95% transparency score",
+        "Live chat support and AI-powered Q&A about the platform",
+        "Built at DTP National Hackathon 2025 — won 4th place",
+        "Impact: reduced malnutrition, higher productivity, public trust, efficient resource use"
+      ]
     },
     {
       "id": 4,
       "title": "Umuganda Attendance Platform",
-      "desc": "Umuganda Attendance & Fines Tracking System — track community work attendance, view fines, and pay via MTN MoMo or Airtel Money.",
+      "desc": "Umuganda Attendance & Fines Tracking System. Track community work attendance, view fines, and pay via MTN MoMo or Airtel Money.",
       "category": "Systems",
       "tags": [
         "PHP",
@@ -204,7 +295,16 @@
       ],
       "liveUrl": "https://umuganda.netlify.app/html/citizendashbod%20copy",
       "githubUrl": "https://github.com/adolphenayituriki/umuganda_system",
-      "img": "/images/umuganda.jpg"
+      "img": "/images/umuganda.jpg",
+      "details": [
+        "Tracks Umuganda (mandatory community work) attendance and fines for citizens in Rwanda",
+        "Citizen dashboard: view attendance history, fine records, and payment status",
+        "Mobile money integration: pay fines via MTN MoMo or Airtel Money",
+        "Attendance visualization: monthly charts and population group breakdowns",
+        "Admin panel for managing attendance records and fine management",
+        "Built with PHP, MySQL, and Bootstrap for wide accessibility",
+        "About Umuganda: national holiday on last Saturday of every month, 8AM–11AM, required by law"
+      ]
     }
   ],
   "skills": [
