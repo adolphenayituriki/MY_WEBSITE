@@ -1,8 +1,16 @@
 const starters = [
   {
+    icon: 'fa-wand-magic-sparkles',
+    title: 'Extreme Beauty Lashes & Brows',
+    desc: 'Lash and brow company. Book your appointment online.',
+    cta: 'Visit Site',
+    href: 'https://www.extremebeautyrw.com/',
+    external: true,
+  },
+  {
     icon: 'fa-laptop',
     title: 'CS Hub & Ai Learning Support Platform',
-    desc: 'Help students learn computer skills, troubleshooting, and basic ICT concepts. And also Ai tool for Education',
+    desc: 'Computer support, IT services, and digital skills learning for students in Rwanda',
     cta: 'Open Platform',
     href: '/project/DTP_Hackaton_Project/html/CitizenDashbod copy.html',
     external: false,
@@ -10,7 +18,7 @@ const starters = [
   {
     icon: 'fa-cart-shopping',
     title: 'Kainafresh E-commerce',
-    desc: 'Fresh produce online store',
+    desc: 'Premium farm-fresh produce from Rwamagana, Rwanda',
     cta: 'Visit Store',
     href: 'https://kainafresh.rw',
     external: true,
@@ -18,17 +26,9 @@ const starters = [
   {
     icon: 'fa-building',
     title: 'ICT Chamber Redesign',
-    desc: 'Rwanda ICT Chamber website',
+    desc: 'Rwanda ICT Chamber official website',
     cta: 'View Site',
     href: 'https://ict.redp.rw/',
-    external: true,
-  },
-  {
-    icon: 'fa-brain',
-    title: 'MindSpace',
-    desc: 'Mental health support for every Rwandan',
-    cta: 'Visit Platform',
-    href: 'https://mindspace-mentalhealth-system.vercel.app/',
     external: true,
   },
 ]

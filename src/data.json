@@ -47,7 +47,7 @@
       "id": "system",
       "title": "System Design & Product Management",
       "icon": "fa-database",
-      "short": "Systems for attendance tracking, community engagement, and reporting — backed by full product lifecycle expertise.",
+      "short": "Systems for attendance tracking, community engagement, and reporting. backed by full product lifecycle expertise.",
       "details": [
         "Full-stack system design and development",
         "Attendance tracking and reporting platforms",
@@ -61,7 +61,7 @@
       "id": "digital",
       "title": "Digital Literacy & Innovation",
       "icon": "fa-headset",
-      "short": "Digital skills coaching — touch typing, video/photo editing, online marketing, and community-driven projects.",
+      "short": "Digital skills coaching. Touch typing, video/photo editing, online marketing, and community-driven projects.",
       "details": [
         "Digital skills training for individuals and organizations",
         "Online Marketing: YouTube, TikTok, Facebook, Instagram",
@@ -74,9 +74,22 @@
   ],
   "projects": [
     {
+      "id": 11,
+      "title": "Extreme Beauty Lashes & Brows",
+      "desc": "Lash and brow company. Book your appointment online.",
+      "category": "Websites",
+      "tags": [
+        "Node.js",
+        "React"
+      ],
+      "liveUrl": "https://www.extremebeautyrw.com/",
+      "githubUrl": "https://github.com/adolphenayituriki/ExtremeBeauty_E-Booking-Website",
+      "img": "/images/Extreme Beauty Lashes & Brows.png"
+    },
+    {
       "id": 1,
       "title": "Kainafresh Ltd E-commerce website",
-      "desc": "An E-commerce website for Kainafresh Ltd.",
+      "desc": "E-commerce website for Kainafresh Ltd. Premium avocados, pineapples, and French beans from Rwamagana, Rwanda. Wholesale and export ready.",
       "category": "Websites",
       "tags": [
         "WordPress",
@@ -88,13 +101,14 @@
     {
       "id": 10,
       "title": "DuFast EduAi: AI-powered assessment generator",
-      "desc": "Turn your course notes into Quiz, Test, Exam, and Homework-ready papers. Upload a course document and the AI writes a complete quiz, exam, exercise, or homework with an answer key and explanations — ready to print in seconds. Works with or without an AI key.",
+      "desc": "Turn course notes into Quiz, Test, Exam, and Homework-ready papers with AI. Upload a document and get a complete assessment with answer key and explanations in seconds.",
       "category": "Web Apps",
       "tags": [
         "AI-Powered",
         "Assessment Generator"
       ],
       "liveUrl": "https://fast-eduai.vercel.app",
+      "githubUrl": "https://github.com/adolphenayituriki/AI-ASSESSMENT-GENERATOR",
       "img": "/images/DuFast EduAi AI-powered assessment generator.png"
     },
     {
@@ -112,7 +126,7 @@
     {
       "id": 5,
       "title": "CS Hub (iCT) & Ai learning Support Platform",
-      "desc": "Help students learn computer skills, troubleshooting, and basic ICT concepts. And also Ai tool for Education",
+      "desc": "Computer support, IT services, and digital skills learning platform for students in Rwanda.",
       "category": "Web Apps",
       "tags": [
         "React",
@@ -121,6 +135,7 @@
         "Tailwind CSS"
       ],
       "liveUrl": "https://computer-support-ict.vercel.app/",
+      "githubUrl": "https://github.com/adolphenayituriki/Computer-Support-iCT-",
       "img": "/images/computer support.jpg"
     },
     {
@@ -135,24 +150,39 @@
         "Mental Health"
       ],
       "liveUrl": "https://mindspace-mentalhealth-system.vercel.app/",
+      "githubUrl": "https://github.com/adolphenayituriki/MindSpace-MentalHealth-System",
       "img": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer (2).jpg"
     },
     {
       "id": 9,
       "title": "E-Booking System (Website and Template for E-Booking)",
-      "desc": "An online booking system for hotels and businesses. let customers reserve rooms and services easily.",
+      "desc": "Online booking system for Akarabo Hotel & Spa in Kigali, Rwanda. Let customers reserve rooms and services easily.",
       "category": "Web Apps",
       "tags": [
         "Full-Stack",
         "Booking System"
       ],
       "liveUrl": "https://e-booking-system.vercel.app/",
+      "githubUrl": "https://github.com/adolphenayituriki/EBooking-System",
       "img": "/images/E-Booking System  _Business_Hotel or Any.jpg"
+    },
+    {
+      "id": 8,
+      "title": "Relax Media Earn Promotion",
+      "desc": "A platform for media earn promotions and advertising.",
+      "category": "Web Apps",
+      "tags": [
+        "React",
+        "Node.js"
+      ],
+      "liveUrl": "https://relaxmedia-earnpromotion.vercel.app/",
+      "githubUrl": "https://github.com/adolphenayituriki/RelaxMedia-EarnPromotion",
+      "img": "/images/Relax Media Earn Promotion.png"
     },
     {
       "id": 2,
       "title": "Digital Tracking for Health Transparency",
-      "desc": "Report public service issues and track resolution status effectively.",
+      "desc": "Digital tracking platform for food aid transparency in Rwanda — track deliveries, verify aid, and report issues across 30 districts.",
       "category": "Systems",
       "tags": [
         "React",
@@ -165,7 +195,7 @@
     {
       "id": 4,
       "title": "Umuganda Attendance Platform",
-      "desc": "Track citizens' community work attendance and fines automatically.",
+      "desc": "Umuganda Attendance & Fines Tracking System — track community work attendance, view fines, and pay via MTN MoMo or Airtel Money.",
       "category": "Systems",
       "tags": [
         "PHP",
@@ -175,18 +205,6 @@
       "liveUrl": "https://umuganda.netlify.app/html/citizendashbod%20copy",
       "githubUrl": "https://github.com/adolphenayituriki/umuganda_system",
       "img": "/images/umuganda.jpg"
-    },
-    {
-      "id": 8,
-      "title": "Relax Media Earn Promotion",
-      "desc": "A platform for media earn promotions and advertising.",
-      "category": "Web Apps",
-      "tags": [
-        "React",
-        "Node.js"
-      ],
-      "liveUrl": "https://relaxmedia-earnpromotion.vercel.app/",
-      "img": "/project/relax-media.jpg"
     }
   ],
   "skills": [
