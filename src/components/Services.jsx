@@ -17,7 +17,8 @@ function parseDetails(details = []) {
 }
 
 function ServicePanel({ service }) {
-  const { projects, contact, labels } = useContent()
+  const { projects, contact, labels, sections } = useContent()
+  const hasForm = sections.some((s) => s.id === 'contact' && s.visible)
   const related = (service.projectIds || [])
     .map((id) => projects.find((p) => String(p.id) === String(id)))
     .filter((p) => p?.liveUrl)
@@ -62,7 +63,12 @@ function ServicePanel({ service }) {
           </ul>
         </div>
       )}
-      <a className="btn btn-gold" href={`mailto:${contact.email}?subject=${encodeURIComponent(service.title)}`}>
+      <a
+        className="btn btn-gold"
+        // An email link does nothing without an email app, so use the form when it is shown
+        href={hasForm ? '#contact' : `mailto:${contact.email}?subject=${encodeURIComponent(service.title)}`}
+        onClick={() => window.dispatchEvent(new CustomEvent('ask-service', { detail: service.title }))}
+      >
         {labels.serviceButton} <i className="fa-solid fa-arrow-right"></i>
       </a>
     </>

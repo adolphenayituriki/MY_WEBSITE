@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useContent } from '../lib/content.jsx'
 import { api } from '../lib/api.js'
 import { socialLinks, toTel } from '../lib/links.js'
@@ -17,6 +17,17 @@ function emailCopy(address, fields) {
 function ContactForm({ contact }) {
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
+  const [subject, setSubject] = useState('')
+
+  // A service's button fills in the subject, and reopens the form if one was already sent
+  useEffect(() => {
+    const onAsk = (e) => {
+      setSubject(e.detail)
+      setStatus((s) => (s === 'sent' ? 'idle' : s))
+    }
+    window.addEventListener('ask-service', onAsk)
+    return () => window.removeEventListener('ask-service', onAsk)
+  }, [])
 
   const submit = async (e) => {
     e.preventDefault()
@@ -52,7 +63,7 @@ function ContactForm({ contact }) {
       </div>
       <div className="col-12">
         <label htmlFor="subject" className="form-label">Subject</label>
-        <input type="text" className="form-control" id="subject" name="subject" placeholder="What is this about?" maxLength="200" />
+        <input type="text" className="form-control" id="subject" name="subject" placeholder="What is this about?" maxLength="200" value={subject} onChange={(e) => setSubject(e.target.value)} />
       </div>
       <div className="col-12">
         <label htmlFor="message" className="form-label">Message</label>
