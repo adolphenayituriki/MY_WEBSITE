@@ -1,48 +1,25 @@
-import { getData } from '../admin/dataStore.js'
+import { useContent } from '../lib/content.jsx'
+import Reveal from './Reveal.jsx'
 
-const iconMap = {
-  'Full Stack Development': 'fa-code',
-  'System Design': 'fa-network-wired',
-  'ICT Training': 'fa-chalkboard-teacher',
-  'Digital Innovation': 'fa-lightbulb',
-  'Product Management': 'fa-chart-line',
-  'Multimedia': 'fa-video',
-}
-
-export default function About() {
-  const { about } = getData()
+export default function About({ section }) {
+  const { about } = useContent()
 
   return (
-    <section id="about">
-      <div className="container">
-        <div className="row align-items-center g-5">
-          <div className="col-md-5 text-center">
-            <div className="about-img-wrap">
-              <img
-                src={about.image}
-                alt="Nayituriki Adolphe"
-                className="about-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-          <div className="col-md-7">
-            <h2 className="section-title" style={{ marginBottom: '8px' }}>About Me</h2>
-            <p className="about-name">{about.name}</p>
-            {about.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-            <div className="highlight-list">
-              {about.highlights.map((h, i) => (
-                <div className="highlight-item" key={i}>
-                  <i className={`fas ${iconMap[h] || 'fa-star'}`}></i> {h}
-                </div>
-              ))}
-            </div>
-            <a href={`mailto:${about.email}`} className="btn-accent">
-              <i className="fa-solid fa-paper-plane"></i> Let&rsquo;s Connect
-            </a>
-          </div>
-        </div>
+    <section id="about" className="sec">
+      <div className="container bio">
+        <Reveal className="bio-photo">
+          <img src={about.image} alt={about.name} loading="lazy" decoding="async" />
+        </Reveal>
+        <Reveal className="bio-text" delay={100}>
+          <h2>{section.title}</h2>
+          {about.paragraphs.map((p, i) => (
+            <p key={i} className={i === 0 ? 'bio-lead' : 'bio-para'}>{p}</p>
+          ))}
+          <ul className="chips">
+            {about.highlights.map((h) => <li key={h}>{h}</li>)}
+          </ul>
+          <a href="#contact" className="btn btn-ink">{about.button} <i className="fa-solid fa-arrow-right"></i></a>
+        </Reveal>
       </div>
     </section>
   )

@@ -1,77 +1,117 @@
 import { useState } from 'react'
-import { getData } from '../admin/dataStore.js'
-import { useModal } from '../lib/useModal.js'
+import { useContent } from '../lib/content.jsx'
+import { track } from '../lib/api.js'
+import Reveal from './Reveal.jsx'
+import SectionHead from './SectionHead.jsx'
 
-export default function Services() {
-  const { services, about } = getData()
-  const [modal, setModal] = useState(null)
-  const { dialogProps } = useModal(!!modal, () => setModal(null), modal?.title)
+// "Label: one, two" lines become labelled tags; every other line is a tick.
+function parseDetails(details = []) {
+  const points = details.filter((d) => !d.includes(': '))
+  const groups = details
+    .filter((d) => d.includes(': '))
+    .map((d) => {
+      const at = d.indexOf(': ')
+      return { label: d.slice(0, at), items: d.slice(at + 2).split(', ') }
+    })
+  return { points, groups }
+}
+
+function ServicePanel({ service }) {
+  const { projects, contact, labels } = useContent()
+  const related = (service.projectIds || [])
+    .map((id) => projects.find((p) => String(p.id) === String(id)))
+    .filter((p) => p?.liveUrl)
+  const { points, groups: allGroups } = parseDetails(service.details)
+  // The linked project cards already cover this line
+  const groups = related.length ? allGroups.filter((g) => g.label !== 'Recent projects') : allGroups
 
   return (
-    <section id="services" className="text-center">
-      <div className="container">
-        <h2 className="section-title">Services</h2>
-        <p className="section-subtitle">
-          Here&rsquo;s what I can do for you to help your business or community thrive digitally
-        </p>
-        <div className="row mt-4 g-4">
-          {services.map((s, i) => (
-            <div className="col-md-4" key={s.id}>
-              <div
-                className="service-card h-100"
-                onClick={() => setModal({ ...s, num: i + 1 })}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    setModal({ ...s, num: i + 1 })
-                  }
-                }}
-                role="button"
-                tabIndex={0}
-                aria-label={`Learn more about ${s.title}`}
-                style={{ cursor: 'pointer' }}
-              >
-                <span className="service-num">{String(i + 1).padStart(2, '0')}</span>
-                <div className="icon-box">
-                  <i className={`fas ${s.icon}`}></i>
-                </div>
-                <h5>{s.title}</h5>
-                <p>{s.short}</p>
-                <div className="service-card-footer">
-                  <span className="service-learn-more">
-                    Learn more <i className="fas fa-arrow-right"></i>
-                  </span>
-                </div>
+    <>
+      <p className="map-lead">{service.short}</p>
+      <div className="map-details">
+        {points.length > 0 && (
+          <ul className="map-points">
+            {points.map((d) => <li key={d}><i className="fa-solid fa-check"></i>{d}</li>)}
+          </ul>
+        )}
+        {groups.length > 0 && (
+          <div className="map-groups">
+            {groups.map((g) => (
+              <div key={g.label}>
+                <h4>{g.label}</h4>
+                <ul className="proj-tags">
+                  {g.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {modal && (
-        <div className="service-modal" onClick={() => setModal(null)}>
-          <div className="service-modal-content" {...dialogProps} onClick={(e) => e.stopPropagation()}>
-            <button className="service-modal-close" onClick={() => setModal(null)} aria-label="Close">&times;</button>
-            <div className="service-modal-header">
-              <span className="service-modal-eyebrow">Service {String(modal.num).padStart(2, '0')}</span>
-              <div className="service-modal-title">
-                <i className={`fas ${modal.icon}`}></i>
-                <h3>{modal.title}</h3>
-              </div>
-            </div>
-            <div className="service-modal-body">
-              <ul>
-                {modal.details.map((d, i) => <li key={i}>{d}</li>)}
-              </ul>
-            </div>
-            <div className="service-modal-footer">
-              <a className="btn-accent" href={`mailto:${about.email}`}>
-                <i className="fa-solid fa-paper-plane"></i> Let&rsquo;s Work Together
-              </a>
-            </div>
+            ))}
           </div>
+        )}
+      </div>
+      {related.length > 0 && (
+        <div className="map-proof">
+          <h4>{labels.serviceProjects}</h4>
+          <ul>
+            {related.map((p) => (
+              <li key={p.id}>
+                <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('project', p.id)}>
+                  <img src={p.img} alt="" loading="lazy" decoding="async" />
+                  <span>{p.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
+      <a className="btn btn-gold" href={`mailto:${contact.email}?subject=${encodeURIComponent(service.title)}`}>
+        {labels.serviceButton} <i className="fa-solid fa-arrow-right"></i>
+      </a>
+    </>
+  )
+}
+
+export default function Services({ section }) {
+  const { services } = useContent()
+  const [active, setActive] = useState(0)
+
+  const select = (i, tab) => {
+    setActive(i)
+    // On phones the panel above closes, which can push this tab off screen
+    requestAnimationFrame(() => {
+      if (tab.getBoundingClientRect().top < 70) tab.scrollIntoView()
+    })
+  }
+
+  return (
+    <section id="services" className="sec">
+      <div className="container">
+        <SectionHead section={section} />
+        <Reveal className="map" style={{ '--rows': services.length }}>
+          {services.flatMap((s, i) => [
+            <button
+              key={`tab-${s.id}`}
+              id={`svc-tab-${s.id}`}
+              className="map-tab"
+              style={{ '--row': i + 1 }}
+              aria-expanded={i === active}
+              aria-controls={`svc-panel-${s.id}`}
+              onClick={(e) => select(i, e.currentTarget)}
+            >
+              <span className="map-node"><i className={`fas ${s.icon}`}></i></span>
+              <span>{s.title}</span>
+              <i className="fa-solid fa-chevron-down map-caret"></i>
+            </button>,
+            <div
+              key={`panel-${s.id}`}
+              id={`svc-panel-${s.id}`}
+              className={`map-panel${i === active ? ' is-open' : ''}`}
+              role="region"
+              aria-labelledby={`svc-tab-${s.id}`}
+            >
+              <ServicePanel service={s} />
+            </div>,
+          ])}
+        </Reveal>
+      </div>
     </section>
   )
 }
