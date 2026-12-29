@@ -1,147 +1,129 @@
 import { useState } from 'react'
-import { getData } from '../admin/dataStore.js'
+import { useContent } from '../lib/content.jsx'
+import { track } from '../lib/api.js'
+import { withTransition } from '../lib/motion.js'
+import Modal from './Modal.jsx'
+import Reveal from './Reveal.jsx'
+import SectionHead from './SectionHead.jsx'
 
-const tagColors = [
-  { background: 'rgba(var(--primary-rgb),0.08)', color: 'var(--primary)' },
-  { background: 'rgba(var(--primary-rgb),0.08)', color: 'var(--primary)' },
-  { background: 'rgba(var(--primary-rgb),0.08)', color: 'var(--primary)' },
-  { background: 'rgba(var(--primary-rgb),0.08)', color: 'var(--primary)' },
-  { background: 'rgba(var(--primary-rgb),0.08)', color: 'var(--primary)' },
-  { background: 'rgba(var(--primary-rgb),0.08)', color: 'var(--primary)' },
-]
+const categoryOf = (p) => p.category || 'Web Apps'
 
-export default function Projects() {
-  const { projects } = getData()
-  const [activeCategory, setActiveCategory] = useState('All')
+function ProjectLinks({ project }) {
+  const { labels } = useContent()
+  return (
+    <div className="proj-links">
+      {project.liveUrl && (
+        <a className="btn btn-ink" target="_blank" rel="noopener noreferrer" href={project.liveUrl} onClick={() => track('project', project.id)}>
+          {labels.visitSite} <i className="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      )}
+      {project.githubUrl && (
+        <a className="btn btn-line" target="_blank" rel="noopener noreferrer" href={project.githubUrl}>
+          <i className="fa-brands fa-github"></i> {labels.viewCode}
+        </a>
+      )}
+    </div>
+  )
+}
+
+function Tags({ tags }) {
+  return (
+    <ul className="proj-tags">
+      {(tags || []).map((t) => <li key={t}>{t}</li>)}
+    </ul>
+  )
+}
+
+export default function Projects({ section }) {
+  const { projects } = useContent()
+  const [category, setCategory] = useState('All')
   const [sortBy, setSortBy] = useState('default')
-  const [selectedProject, setSelectedProject] = useState(null)
+  const [selected, setSelected] = useState(null)
 
-  let filtered = activeCategory === 'All'
-    ? [...projects]
-    : projects.filter((p) => (p.category || 'Web Apps') === activeCategory)
+  const categories = ['All', ...new Set(projects.map(categoryOf))]
+  const count = (c) => (c === 'All' ? projects.length : projects.filter((p) => categoryOf(p) === c).length)
 
-  if (sortBy === 'az') {
-    filtered.sort((a, b) => a.title.localeCompare(b.title))
-  } else if (sortBy === 'za') {
-    filtered.sort((a, b) => b.title.localeCompare(a.title))
+  const visible = projects.filter((p) => category === 'All' || categoryOf(p) === category)
+  if (sortBy === 'az') visible.sort((a, b) => a.title.localeCompare(b.title))
+  if (sortBy === 'za') visible.sort((a, b) => b.title.localeCompare(a.title))
+
+  const hasFeature = category === 'All' && sortBy === 'default'
+
+  const openProject = (p) => {
+    setSelected(p)
+    track('project', p.id)
+  }
+
+  const changeSort = (e) => {
+    const next = e.target.value
+    withTransition(() => setSortBy(next))
   }
 
   return (
-    <section id="projects" className="text-center">
+    <section id="projects" className="sec">
       <div className="container">
-        <h2 className="section-title">Projects</h2>
-        <p className="section-subtitle">
-          Projects that showcase my skills in web development, system design, and creative solutions
-        </p>
-        <div className="projects-toolbar">
-          <div className="projects-toolbar-item">
-            <label htmlFor="project-category"><i className="fa-solid fa-layer-group"></i> Category</label>
-            <select id="project-category" value={activeCategory} onChange={(e) => setActiveCategory(e.target.value)}>
-              <option value="All">All Projects</option>
-              <option value="Websites">Websites</option>
-              <option value="Web Apps">Web Apps</option>
-              <option value="Systems">Systems</option>
-            </select>
+        <SectionHead section={section} />
+
+        <div className="proj-bar">
+          <div className="seg" role="group" aria-label="Filter projects by category">
+            {categories.map((c) => (
+              <button key={c} aria-pressed={c === category} onClick={() => withTransition(() => setCategory(c))}>
+                {c} <span>{count(c)}</span>
+              </button>
+            ))}
           </div>
-          <div className="projects-toolbar-item">
-            <label htmlFor="project-sort"><i className="fa-solid fa-arrow-down-wide-short"></i> Sort</label>
-            <select id="project-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-              <option value="default">Default</option>
-              <option value="az">A – Z</option>
-              <option value="za">Z – A</option>
+          <label className="proj-sort">
+            Sort
+            <select value={sortBy} onChange={changeSort}>
+              <option value="default">Featured first</option>
+              <option value="az">Name, A to Z</option>
+              <option value="za">Name, Z to A</option>
             </select>
-          </div>
+          </label>
         </div>
-        <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-5 mt-3">
-          {filtered.map((p, i) => (
-            <div className="col" key={p.id || i}>
-              <div className="card h-100">
-                <div className="card-img-wrapper">
-                  <span className="project-index">{String(i + 1).padStart(2, '0')}</span>
-                  <img src={p.img} className="card-img-top" alt={p.title} loading="lazy" decoding="async" />
-                  <div className="card-img-overlay" onClick={() => setSelectedProject(p)} role="button">
-                    <div className="project-overlay-content">
-                      <span className="project-overlay-category">{p.category}</span>
-                      <h5 className="project-overlay-title">{p.title}</h5>
-                      <p className="project-overlay-desc">{p.desc}</p>
-                      <div className="project-overlay-tags">
-                        {(p.tags || []).map((tag, j) => (
-                          <span className="project-overlay-tag" key={j}>{tag}</span>
-                        ))}
-                      </div>
-                      <span className="project-view-label">
-                        <i className="fa-solid fa-eye"></i> View Project
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="card-body">
-                  <h5 className="card-title">{p.title}</h5>
-                  <p className="project-desc">{p.desc}</p>
-                  <div className="project-tags">
-                    {(p.tags || []).map((tag, j) => (
-                      <span className="project-tag" key={j} style={tagColors[j % tagColors.length]}>{tag}</span>
-                    ))}
-                  </div>
-                  <div className="project-actions">
-                    {p.liveUrl && (
-                      <a className="btn-project btn-project-primary" target="_blank" rel="noopener noreferrer" href={p.liveUrl}>
-                        <i className="fa-solid fa-up-right-from-square"></i> Live
-                      </a>
-                    )}
-                    {p.githubUrl && (
-                      <a className="btn-project btn-project-outline" target="_blank" rel="noopener noreferrer" href={p.githubUrl}>
-                        <i className="fab fa-github"></i> Code
-                      </a>
-                    )}
-                  </div>
-                </div>
+
+        <div className="proj-grid">
+          {visible.map((p, i) => (
+            <Reveal
+              as="article"
+              key={p.id || p.title}
+              className={`proj${hasFeature && i === 0 ? ' proj-feature' : ''}`}
+              delay={(i % 3) * 70}
+              style={{ viewTransitionName: p.id ? `proj-${p.id}` : undefined }}
+            >
+              <div className="proj-shot">
+                {p.img && <img src={p.img} alt="" loading="lazy" decoding="async" />}
               </div>
-            </div>
+              <div className="proj-body">
+                <p className="proj-cat">{categoryOf(p)}</p>
+                <h3>
+                  <button onClick={() => openProject(p)}>{p.title}</button>
+                </h3>
+                <p className="proj-desc">{p.desc}</p>
+                <Tags tags={p.tags} />
+                <ProjectLinks project={p} />
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
 
-      {selectedProject && (
-        <div className="project-modal-backdrop" onClick={() => setSelectedProject(null)}>
-          <div className="project-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="project-modal-close" onClick={() => setSelectedProject(null)}>
-              <i className="fa-solid fa-xmark"></i>
-            </button>
-            <div className="project-modal-img">
-              <img src={selectedProject.img} alt={selectedProject.title} />
-            </div>
-            <div className="project-modal-body">
-              <span className="project-modal-category">{selectedProject.category}</span>
-              <h3 className="project-modal-title">{selectedProject.title}</h3>
-              <p className="project-modal-desc">{selectedProject.desc}</p>
-              {selectedProject.details && selectedProject.details.length > 0 && (
-                <ul className="project-modal-details">
-                  {selectedProject.details.map((d, i) => (
-                    <li key={i}>{d}</li>
-                  ))}
-                </ul>
-              )}
-              <div className="project-modal-tags">
-                {(selectedProject.tags || []).map((tag, j) => (
-                  <span className="project-modal-tag" key={j}>{tag}</span>
-                ))}
-              </div>
-              <div className="project-modal-actions">
-                {selectedProject.liveUrl && (
-                  <a className="btn-project btn-project-primary" target="_blank" rel="noopener noreferrer" href={selectedProject.liveUrl}>
-                    <i className="fa-solid fa-up-right-from-square"></i> Live Demo
-                  </a>
-                )}
-                {selectedProject.githubUrl && (
-                  <a className="btn-project btn-project-outline" target="_blank" rel="noopener noreferrer" href={selectedProject.githubUrl}>
-                    <i className="fab fa-github"></i> Source Code
-                  </a>
-                )}
-              </div>
-            </div>
+      {selected && (
+        <Modal onClose={() => setSelected(null)} label={selected.title}>
+          {selected.img && <img className="dlg-shot" src={selected.img} alt={selected.title} />}
+          <div className="dlg-body">
+            <p className="proj-cat">{categoryOf(selected)}</p>
+            <h3>{selected.title}</h3>
+            <p>{selected.desc}</p>
+            {selected.details?.length > 0 && (
+              <ul className="ticks">
+                {selected.details.map((d, i) => <li key={i}>{d}</li>)}
+              </ul>
+            )}
+            <Tags tags={selected.tags} />
+            <ProjectLinks project={selected} />
           </div>
-        </div>
+        </Modal>
       )}
     </section>
   )

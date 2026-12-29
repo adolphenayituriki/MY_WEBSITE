@@ -1,5 +1,110 @@
 {
+  "site": {
+    "brandMain": "ADOLPHE N",
+    "brandSub": "nayituriki",
+    "menuButton": "Let's Talk",
+    "whatsapp": "250780505948",
+    "seoTitle": "Nayituriki Adolphe | Full-Stack Developer & System Designer",
+    "seoDescription": "Portfolio of Nayituriki Adolphe — Full-Stack Developer, System Designer and ICT Trainer in Kigali, Rwanda. Web development, system design, digital innovation and ICT training.",
+    "footerName": "Nayituriki Adolphe",
+    "footerText": "Full-Stack Developer & System Designer building innovative digital solutions that empower communities and drive technological advancement.",
+    "copyright": "Nayituriki Adolphe. All rights reserved."
+  },
+  "sections": [
+    {
+      "id": "facts",
+      "visible": true,
+      "title": "Key facts",
+      "intro": "",
+      "menu": "none",
+      "menuLabel": "",
+      "icon": ""
+    },
+    {
+      "id": "services",
+      "visible": true,
+      "title": "What I can do for you",
+      "intro": "Three connected services. Choose one to see what it covers and where I have done it.",
+      "menu": "top",
+      "menuLabel": "Services",
+      "icon": "fa-wrench"
+    },
+    {
+      "id": "projects",
+      "visible": true,
+      "title": "Projects",
+      "intro": "Live websites, web apps and systems. Open any one to see what it does and how it was built.",
+      "menu": "top",
+      "menuLabel": "Projects",
+      "icon": "fa-folder-open"
+    },
+    {
+      "id": "about",
+      "visible": true,
+      "title": "About Me",
+      "intro": "",
+      "menu": "about",
+      "menuLabel": "About Me",
+      "icon": "fa-user"
+    },
+    {
+      "id": "cv",
+      "visible": true,
+      "title": "Experience",
+      "intro": "Work, training, awards and education so far.",
+      "menu": "top",
+      "menuLabel": "CV",
+      "icon": "fa-file"
+    },
+    {
+      "id": "skills",
+      "visible": true,
+      "title": "Skills",
+      "intro": "Technologies and tools I work with, and how well I know each one.",
+      "menu": "about",
+      "menuLabel": "Skills",
+      "icon": "fa-code"
+    },
+    {
+      "id": "certifications",
+      "visible": true,
+      "title": "Certifications",
+      "intro": "Select a certificate to read it in full or download it.",
+      "menu": "about",
+      "menuLabel": "Certifications",
+      "icon": "fa-certificate"
+    },
+    {
+      "id": "gallery",
+      "visible": true,
+      "title": "Gallery",
+      "intro": "Moments from presentations, hackathons and client work.",
+      "menu": "about",
+      "menuLabel": "Gallery",
+      "icon": "fa-images"
+    },
+    {
+      "id": "get-started",
+      "visible": true,
+      "title": "Try them yourself",
+      "intro": "Four platforms I worked on that you can open today.",
+      "menu": "none",
+      "menuLabel": "",
+      "icon": "fa-rocket"
+    },
+    {
+      "id": "contact",
+      "visible": true,
+      "title": "Contact me",
+      "intro": "Have a project in mind? Let’s work together. I usually respond within 24 hours.",
+      "menu": "top",
+      "menuLabel": "Contact",
+      "icon": "fa-envelope"
+    }
+  ],
   "hero": {
+    "firstName": "Nayituriki",
+    "lastName": "Adolphe",
     "tagline": "Turning Ideas Into Digital Reality",
     "badges": [
       "Full-Stack Developer",
@@ -8,10 +113,107 @@
       "Digital Innovator"
     ],
     "bgImage": "/images/hero-bg.jpg",
-    "bgAnimation": "heroZoom 10s ease-in-out infinite alternate"
+    "intro": "I design and build websites, booking platforms and tracking systems for businesses and communities in Rwanda, and I train people in the digital skills to use them.",
+    "primaryButton": "See my projects",
+    "secondaryButton": "View my CV",
+    "slides": [
+      {
+        "id": "s1",
+        "src": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer.jpg",
+        "title": "Presenting MindSpace at KLab",
+        "meta": "May 2026"
+      },
+      {
+        "id": "s2",
+        "src": "/images/Frontiers Gen-AI Hackathon Rwanda 28 July 2026 banner.jpg",
+        "title": "Frontiers Gen-AI Hackathon Rwanda",
+        "meta": "July 2026"
+      },
+      {
+        "id": "s3",
+        "src": "/images/hero-reel-dts.jpg",
+        "title": "Digital Technology Skills training",
+        "meta": "University of Rwanda, Huye"
+      },
+      {
+        "id": "s4",
+        "src": "/garelly/DTP- Digital talent program National Hackthon 2025 at Maliott Hotel-Kigali.jpg",
+        "title": "DTP National Hackathon",
+        "meta": "Kigali, 2025"
+      },
+      {
+        "id": "s5",
+        "src": "/images/Frontiers Gen-AI Hackathon Rwanda 28 July 2026 Pictured image 1.JPG",
+        "title": "Frontiers Gen-AI Hackathon Rwanda",
+        "meta": "July 2026"
+      },
+      {
+        "id": "s6",
+        "src": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer (2).jpg",
+        "title": "After the MindSpace presentation",
+        "meta": "KLab, May 2026"
+      },
+      {
+        "id": "s7",
+        "src": "/images/hero-reel-hih.jpg",
+        "title": "KureCare health tech pitch",
+        "meta": "Huye Innovation Hub"
+      },
+      {
+        "id": "s8",
+        "src": "/garelly/DTP- Digital talent program National Hackthon 2025 at Maliott Hotel-Kigali (2).jpg",
+        "title": "With the team at the DTP Hackathon",
+        "meta": "Kigali, 2025"
+      },
+      {
+        "id": "s9",
+        "src": "/images/Frontiers Gen-AI Hackathon Rwanda 28 July 2026 banner Pictured Image 2.jpg",
+        "title": "Frontiers Gen-AI Hackathon Rwanda",
+        "meta": "July 2026"
+      },
+      {
+        "id": "s10",
+        "src": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer.webp",
+        "title": "Presenting MindSpace at KLab",
+        "meta": "May 2026"
+      },
+      {
+        "id": "s11",
+        "src": "/garelly/DTS-Digital Technology Skills Pitching on Graduation Janualy 2026 as a facilitetor at University of Rwanda Huye Campus.jpg",
+        "title": "Facilitating the DTS graduation pitches",
+        "meta": "University of Rwanda, Huye"
+      },
+      {
+        "id": "s12",
+        "src": "/garelly/HIH-Huye Innovation Hub _ Compreting the 1 week of braimstorming about health Tech solutions (Kura care presentation).jpg",
+        "title": "Health tech brainstorming week",
+        "meta": "Huye Innovation Hub"
+      }
+    ]
   },
+  "facts": [
+    {
+      "id": "f1",
+      "value": "{projects}",
+      "label": "Projects designed and built"
+    },
+    {
+      "id": "f2",
+      "value": "{certifications}",
+      "label": "Professional certificates"
+    },
+    {
+      "id": "f3",
+      "value": "6 months",
+      "label": "Backend internship, Rwanda ICT Chamber"
+    },
+    {
+      "id": "f4",
+      "value": "4th place",
+      "label": "DTP National Hackathon 2025"
+    }
+  ],
   "about": {
-    "heading": "About Me",
     "name": "Nayituriki Adolphe",
     "paragraphs": [
       "Student of Business Information Technology at the University of Rwanda (BIT Level 3), passionate about building digital solutions that solve real-world problems.",
@@ -26,7 +228,8 @@
       "Multimedia"
     ],
     "image": "/images/about me.jpg",
-    "email": "www.nayituriki.com@gmail.com"
+    "email": "www.nayituriki.com@gmail.com",
+    "button": "Work with me"
   },
   "services": [
     {
@@ -41,13 +244,18 @@
         "Programming fundamentals: HTML, CSS, JavaScript, PHP",
         "Fluent Touch typing training",
         "Recent projects: Kainafresh E-commerce, Rwanda ICT Chamber redesign"
+      ],
+      "projectIds": [
+        11,
+        1,
+        3
       ]
     },
     {
       "id": "system",
       "title": "System Design & Product Management",
       "icon": "fa-database",
-      "short": "Systems for attendance tracking, community engagement, and reporting. backed by full product lifecycle expertise.",
+      "short": "Systems for attendance tracking, community engagement, and reporting, backed by full product lifecycle expertise.",
       "details": [
         "Full-stack system design and development",
         "Attendance tracking and reporting platforms",
@@ -55,6 +263,11 @@
         "Product lifecycle management",
         "Database design and API development",
         "Scalable architecture for growing organizations"
+      ],
+      "projectIds": [
+        2,
+        4,
+        9
       ]
     },
     {
@@ -69,6 +282,10 @@
         "Photo Editing: Photoshop, Canva",
         "Community-based digital projects",
         "YouTube tutorial content creation"
+      ],
+      "projectIds": [
+        5,
+        10
       ]
     }
   ],
@@ -307,8 +524,55 @@
       ]
     }
   ],
+  "experience": [
+    {
+      "id": "e1",
+      "type": "education",
+      "title": "Bachelor in Business Information Technology",
+      "org": "University of Rwanda",
+      "period": "Expected October 2027"
+    },
+    {
+      "id": "e2",
+      "type": "work",
+      "title": "Backend Development Intern",
+      "org": "Rwanda ICT Chamber, Kigali",
+      "period": "December 2025 to June 2026",
+      "points": [
+        "System architecture and database design with SQL and NoSQL",
+        "REST and GraphQL APIs, including third-party services and payment gateways",
+        "Authentication, automated tests and CI/CD pipelines"
+      ]
+    },
+    {
+      "id": "e3",
+      "type": "work",
+      "title": "ICT Trainer",
+      "org": "Digital Technology Skills (DTS), Huye Campus",
+      "period": "October 2025 to January 2026",
+      "points": [
+        "MS Office, Google Suite, touch typing, Canva and Photoshop",
+        "Software programming fundamentals"
+      ]
+    },
+    {
+      "id": "e4",
+      "type": "award",
+      "title": "4th place, DTP National Hackathon",
+      "org": "Kigali Marriott Hotel, with Digital Tracking for Health Transparency",
+      "period": "2025"
+    },
+    {
+      "id": "e5",
+      "type": "education",
+      "title": "Advanced Diploma (A2) in Mathematics, Economics and Geography",
+      "org": "G.S N.D.B.C Kinyababa",
+      "period": "2019 to 2022"
+    }
+  ],
   "skills": [
     {
+      "id": "k1",
       "title": "Programming Languages",
       "skills": [
         {
@@ -350,6 +614,7 @@
       ]
     },
     {
+      "id": "k2",
       "title": "Tools & Platforms",
       "skills": [
         {
@@ -383,6 +648,7 @@
       ]
     },
     {
+      "id": "k3",
       "title": "Professional Skills",
       "skills": [
         {
@@ -430,96 +696,142 @@
     {
       "id": 4,
       "img": "/images/DTP Product Management Advanced certificate.jpg",
-      "viewUrl": "/files/DTP Product Management Advanced certificate.pdf",
+      "viewUrl": "/files/DTP Product Management Advanced Certificate.pdf",
       "label": "DTP Product Management Advanced"
+    },
+    {
+      "id": 6,
+      "img": "/images/DTP Software Development Beginner certificate.jpg",
+      "viewUrl": "/files/DTP Software Development - Certificate.pdf",
+      "label": "DTP Software Development Beginner"
     },
     {
       "id": 5,
       "img": null,
-      "viewUrl": "#",
+      "viewUrl": "",
       "label": "DTS-Appreciation certificate as DTS Trainer at Huye campus"
     }
   ],
-  "gallery": {
-    "presentations": [
-      {
-        "id": 1,
-        "src": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer.jpg",
-        "caption": "MindSpace mental health project presentation at KLab",
-        "description": "Presenting the MindSpace mental health project at KLab. 29 May 2026. This project was part of my being apart of Rwanda ICT Chamber as a backend developer."
-      },
-      {
-        "id": 2,
-        "src": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer (2).jpg",
-        "caption": "MindSpace presentation — group photo",
-        "description": "Group photo after the MindSpace mental health project presentation. 2026 May 29."
-      },
-      {
-        "id": 3,
-        "src": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer.webp",
-        "caption": "MindSpace mental health project presentation at KLab",
-        "description": "Presenting the MindSpace mental health project at KLab."
-      },
-      {
-        "id": 4,
-        "src": "/garelly/DTS-Digital Technology Skills Pitching on Graduation Janualy 2026 as a facilitetor at University of Rwanda Huye Campus.jpg",
-        "caption": "DTS Digital Technology Skills pitching graduation",
-        "description": "Serving as a facilitator at the DTS pitching graduation ceremony. 2025 January."
-      }
-    ],
-    "events": [
-      {
-        "id": 10,
-        "src": "/images/Frontiers Gen-AI Hackathon Rwanda 28 July 2026 banner.jpg",
-        "caption": "Frontiers Gen-AI Hackathon Rwanda",
-        "description": "Attending the Frontiers Gen-AI Hackathon Rwanda on 28 July 2026."
-      },
-      {
-        "id": 11,
-        "src": "/images/Frontiers Gen-AI Hackathon Rwanda 28 July 2026 Pictured image 1.JPG",
-        "caption": "Frontiers Gen-AI Hackathon — pictured moment",
-        "description": "A moment from the Frontiers Gen-AI Hackathon Rwanda, 28 July 2026."
-      },
-      {
-        "id": 12,
-        "src": "/images/Frontiers Gen-AI Hackathon Rwanda 28 July 2026 banner Pictured Image 2.jpg",
-        "caption": "Frontiers Gen-AI Hackathon — pictured moment",
-        "description": "A moment from the Frontiers Gen-AI Hackathon Rwanda, 28 July 2026."
-      },
-      {
-        "id": 5,
-        "src": "/garelly/DTP- Digital talent program National Hackthon 2025 at Maliott Hotel-Kigali.jpg",
-        "caption": "DTP National Hackathon 2025",
-        "description": "Participating in the Digital Talent Program National Hackathon 2025 August. I was part of a team that developed innovative solutions to real-world problems, about Digital tracking for health transparency. We presented our project to a panel of judges and win the competition 4th place."
-      },
-      {
-        "id": 6,
-        "src": "/garelly/DTP- Digital talent program National Hackthon 2025 at Maliott Hotel-Kigali (2).jpg",
-        "caption": "DTP National Hackathon — team collaboration",
-        "description": "Collaborating with fellow participants during the DTP National Hackathon 2025 August. This is a winner and onorable guest of event picture."
-      },
-      {
-        "id": 7,
-        "src": "/garelly/HIH-Huye Innovation Hub _ Compreting the 1 week of braimstorming about health Tech solutions (Kura care presentation).jpg",
-        "caption": "HIH Huye Innovation Hub. KureCare health tech brainstorming",
-        "description": "Participating in a week of brainstorming about health tech solutions. After the brainstorming, i presented my project KureCare, a health tech solution for improving healthcare access and delivery in Rwanda. 2025 May."
-      }
-    ],
-    "work": [
-      {
-        "id": 8,
-        "src": "/images/Rwanda ICT Chamber Website redesign.jpg",
-        "caption": "Rwanda ICT Chamber website redesign",
-        "description": "Redesigning the Rwanda ICT Chamber website. I used WordPress to create a modern, user-friendly, and visually appealing website that reflects the organization's mission and values. The website includes features such as news updates, member resources and other. 2026"
-      },
-      {
-        "id": 9,
-        "src": "/images/Kainafresh E-commerce website.jpg",
-        "caption": "Kainafresh e-commerce website",
-        "description": "Building an e-commerce platform for Kainafresh. when i was a part of Rwanda ICT Chamber, I used WordPress to create a user-friendly and visually appealing website that allows customers to browse products, place orders, and make payments online. The website also includes features such as product categories, search functionality, and a shopping cart. 2026" 
-      }
-    ]
-  },
+  "gallery": [
+    {
+      "id": 1,
+      "src": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer.jpg",
+      "caption": "MindSpace mental health project presentation at KLab",
+      "description": "Presenting the MindSpace mental health project at KLab. 29 May 2026. This project was part of my being apart of Rwanda ICT Chamber as a backend developer.",
+      "category": "Presentations"
+    },
+    {
+      "id": 2,
+      "src": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer (2).jpg",
+      "caption": "MindSpace presentation — group photo",
+      "description": "Group photo after the MindSpace mental health project presentation. 2026 May 29.",
+      "category": "Presentations"
+    },
+    {
+      "id": 3,
+      "src": "/garelly/Rwanda ICT Chamber May 2026 MindSpace mental health project presentation at KLab for compreting 6 Month of professional internship as backend Developer.webp",
+      "caption": "MindSpace mental health project presentation at KLab",
+      "description": "Presenting the MindSpace mental health project at KLab.",
+      "category": "Presentations"
+    },
+    {
+      "id": 4,
+      "src": "/garelly/DTS-Digital Technology Skills Pitching on Graduation Janualy 2026 as a facilitetor at University of Rwanda Huye Campus.jpg",
+      "caption": "DTS Digital Technology Skills pitching graduation",
+      "description": "Serving as a facilitator at the DTS pitching graduation ceremony. 2025 January.",
+      "category": "Presentations"
+    },
+    {
+      "id": 10,
+      "src": "/images/Frontiers Gen-AI Hackathon Rwanda 28 July 2026 banner.jpg",
+      "caption": "Frontiers Gen-AI Hackathon Rwanda",
+      "description": "Attending the Frontiers Gen-AI Hackathon Rwanda on 28 July 2026.",
+      "category": "Events"
+    },
+    {
+      "id": 11,
+      "src": "/images/Frontiers Gen-AI Hackathon Rwanda 28 July 2026 Pictured image 1.JPG",
+      "caption": "Frontiers Gen-AI Hackathon — pictured moment",
+      "description": "A moment from the Frontiers Gen-AI Hackathon Rwanda, 28 July 2026.",
+      "category": "Events"
+    },
+    {
+      "id": 12,
+      "src": "/images/Frontiers Gen-AI Hackathon Rwanda 28 July 2026 banner Pictured Image 2.jpg",
+      "caption": "Frontiers Gen-AI Hackathon — pictured moment",
+      "description": "A moment from the Frontiers Gen-AI Hackathon Rwanda, 28 July 2026.",
+      "category": "Events"
+    },
+    {
+      "id": 5,
+      "src": "/garelly/DTP- Digital talent program National Hackthon 2025 at Maliott Hotel-Kigali.jpg",
+      "caption": "DTP National Hackathon 2025",
+      "description": "Participating in the Digital Talent Program National Hackathon 2025 August. I was part of a team that developed innovative solutions to real-world problems, about Digital tracking for health transparency. We presented our project to a panel of judges and win the competition 4th place.",
+      "category": "Events"
+    },
+    {
+      "id": 6,
+      "src": "/garelly/DTP- Digital talent program National Hackthon 2025 at Maliott Hotel-Kigali (2).jpg",
+      "caption": "DTP National Hackathon — team collaboration",
+      "description": "Collaborating with fellow participants during the DTP National Hackathon 2025 August. This is a winner and onorable guest of event picture.",
+      "category": "Events"
+    },
+    {
+      "id": 7,
+      "src": "/garelly/HIH-Huye Innovation Hub _ Compreting the 1 week of braimstorming about health Tech solutions (Kura care presentation).jpg",
+      "caption": "HIH Huye Innovation Hub. KureCare health tech brainstorming",
+      "description": "Participating in a week of brainstorming about health tech solutions. After the brainstorming, i presented my project KureCare, a health tech solution for improving healthcare access and delivery in Rwanda. 2025 May.",
+      "category": "Events"
+    },
+    {
+      "id": 8,
+      "src": "/images/Rwanda ICT Chamber Website redesign.jpg",
+      "caption": "Rwanda ICT Chamber website redesign",
+      "description": "Redesigning the Rwanda ICT Chamber website. I used WordPress to create a modern, user-friendly, and visually appealing website that reflects the organization's mission and values. The website includes features such as news updates, member resources and other. 2026",
+      "category": "Work"
+    },
+    {
+      "id": 9,
+      "src": "/images/Kainafresh E-commerce website.jpg",
+      "caption": "Kainafresh e-commerce website",
+      "description": "Building an e-commerce platform for Kainafresh. when i was a part of Rwanda ICT Chamber, I used WordPress to create a user-friendly and visually appealing website that allows customers to browse products, place orders, and make payments online. The website also includes features such as product categories, search functionality, and a shopping cart. 2026",
+      "category": "Work"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "p1",
+      "icon": "fa-wand-magic-sparkles",
+      "title": "Extreme Beauty Lashes & Brows",
+      "desc": "Book a lash or brow appointment online",
+      "button": "Book now",
+      "url": "https://www.extremebeautyrw.com/"
+    },
+    {
+      "id": "p2",
+      "icon": "fa-laptop",
+      "title": "CS Hub & AI Learning Support",
+      "desc": "Computer support and digital skills for students in Rwanda",
+      "button": "Open platform",
+      "url": "https://computer-support-ict.vercel.app/"
+    },
+    {
+      "id": "p3",
+      "icon": "fa-cart-shopping",
+      "title": "Kainafresh",
+      "desc": "Farm-fresh produce from Rwamagana, Rwanda",
+      "button": "Visit store",
+      "url": "https://kainafresh.rw"
+    },
+    {
+      "id": "p4",
+      "icon": "fa-building",
+      "title": "Rwanda ICT Chamber",
+      "desc": "The redesigned Rwanda ICT Chamber website",
+      "button": "View site",
+      "url": "https://ict.redp.rw/"
+    }
+  ],
   "contact": {
     "email": "www.nayituriki.com@gmail.com",
     "phone": "+250 780 505 948",
@@ -530,7 +842,12 @@
     "twitter": "x.com/Nayituriki10270",
     "facebook": "www.fb.com/l/6lp1kJRRR",
     "instagram": "instagram.com/adolphenayituriki",
-    "youtube": "youtube.com/@Kiliziya-vibes"
+    "youtube": "youtube.com/@Kiliziya-vibes",
+    "cardTitle": "Get In Touch",
+    "cardText": "Whether you have a project, a question, or just want to say hi, I’d love to hear from you.",
+    "responseTime": "Within 24 hours",
+    "formButton": "Send Message",
+    "thanks": "Thank you. Your message has been sent, and I will reply soon."
   },
   "cv": {
     "name": "Nayituriki Adolphe",
@@ -543,6 +860,218 @@
       "location": "Kigali, Rwanda",
       "website": "adolpheict.vercel.app",
       "github": "github.com/adolphenayituriki"
-    }
+    },
+    "sections": [
+      {
+        "id": "c1",
+        "icon": "fa-circle-info",
+        "title": "Personal Statement",
+        "text": "A highly motivated student at the University of Rwanda, pursuing a Bachelor's in Business Information Technology (BIT Level 3). I'm passionate about using technology and innovation to solve real-world problems and create digital solutions that make life easier. Skilled in web development, Microsoft Offices, Google Tools, Graphic design and teamwork, I bring creativity, discipline, and a results-driven mindset to every project I take on. My goal is to grow into a leading professional who bridges technology with impact.",
+        "items": []
+      },
+      {
+        "id": "c2",
+        "icon": "fa-briefcase",
+        "title": "Experience",
+        "items": [
+          {
+            "id": "c2-1",
+            "title": "Backend Developer",
+            "meta": "12/2025 – 06/2026 · Kigali",
+            "text": "Rwanda ICT Chamber — Backend Development Intern",
+            "points": [
+              "System Architecture & Database Management (SQL, NoSQL design and optimization)",
+              "API Development & Integration (RESTful APIs, GraphQL, third-party services, payment gateways)",
+              "Security protocols, authentication (OAuth, JWT), and authorization mechanisms",
+              "Unit tests and integration tests for code quality and system reliability",
+              "CI/CD pipeline setup and production environment maintenance",
+              "Technical documentation (API specs, database structures, design decisions)",
+              "Training and knowledge sharing with beneficiaries",
+              "Customer support and feedback management"
+            ]
+          },
+          {
+            "id": "c2-2",
+            "title": "ICT Trainer",
+            "meta": "10/2025 – 01/2026 · Huye",
+            "text": "Teaching MS Offices, Google Suites, Fluent Touch typing, Photoshop (Intermediate), Full Canva design, and Software Programming fundamentals"
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "icon": "fa-graduation-cap",
+        "title": "Education",
+        "items": [
+          {
+            "id": "c3-1",
+            "title": "Bachelor in Business Information Technology",
+            "meta": "Expected 10/2027",
+            "text": "University of Rwanda"
+          },
+          {
+            "id": "c3-2",
+            "title": "Advanced Diploma (A2)",
+            "meta": "2019 – 2022",
+            "text": "G.S N.D.B.C KINYABABA — GPA: 57/60 — Mathematics, Economics & Geography"
+          }
+        ]
+      },
+      {
+        "id": "c4",
+        "icon": "fa-code",
+        "title": "Skills",
+        "items": [
+          {
+            "id": "c4-1",
+            "title": "Web",
+            "text": "HTML, Bootstrap, CSS, JavaScript, React, Node.js, PHP, WordPress"
+          },
+          {
+            "id": "c4-2",
+            "title": "Product Management",
+            "text": "Idea generation, market research, product design, launch, performance tracking"
+          },
+          {
+            "id": "c4-3",
+            "title": "Multimedia",
+            "text": "CapCut, Wondershare Filmora, Photoshop, Canva"
+          },
+          {
+            "id": "c4-4",
+            "title": "Computer",
+            "text": "MS Offices, Google Suites, Fluent Touch typer"
+          },
+          {
+            "id": "c4-5",
+            "title": "Online Marketing",
+            "text": "YouTube, TikTok, Facebook, Instagram"
+          },
+          {
+            "id": "c4-6",
+            "title": "Teaching",
+            "text": "All above computer skills, training and mentoring"
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "icon": "fa-trophy",
+        "title": "Awards & Certificates",
+        "items": [
+          {
+            "id": "c5-1",
+            "title": "DTP Hackathon 2025",
+            "meta": "05/09/2025",
+            "text": "Kigali-Marriott: Awarded for IT excellence with real-world software solutions"
+          },
+          {
+            "id": "c5-2",
+            "title": "DTS Trainer",
+            "meta": "04/10/2025",
+            "text": "Huye Campus: Trained students in MS Offices, Google Suites, Canva, Photoshop"
+          },
+          {
+            "id": "c5-3",
+            "title": "Product Management (Basic, Intermediate & Advanced)",
+            "meta": "14/05/2025",
+            "text": "ICT Chamber & His Towers Course — DTP Program"
+          },
+          {
+            "id": "c5-4",
+            "title": "AI Career Essentials (AICE)",
+            "meta": "22/05/2024",
+            "text": "ALX Rwanda: AI Augmented Professional Development Skills"
+          }
+        ]
+      },
+      {
+        "id": "c6",
+        "icon": "fa-diagram-project",
+        "title": "Projects",
+        "items": [
+          {
+            "id": "c6-1",
+            "title": "Kaina Fresh LTD Website",
+            "meta": "02/2026 – 04/2026",
+            "text": "E-commerce website for browsing products and placing orders",
+            "url": "https://kainafresh.rw"
+          },
+          {
+            "id": "c6-2",
+            "title": "Rwandan Citizens Engagement System",
+            "text": "Complaint submission and feedback system with local authority response"
+          },
+          {
+            "id": "c6-3",
+            "title": "Umuganda Tracking System",
+            "text": "Attendance & fines tracking with notification system and payment integration",
+            "url": "https://umuganda.netlify.app/"
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "icon": "fa-language",
+        "title": "Languages",
+        "items": [
+          {
+            "id": "c7-1",
+            "title": "English",
+            "text": "Fluent"
+          },
+          {
+            "id": "c7-2",
+            "title": "French",
+            "text": "Basic"
+          },
+          {
+            "id": "c7-3",
+            "title": "Kinyarwanda",
+            "text": "Native"
+          }
+        ]
+      },
+      {
+        "id": "c8",
+        "icon": "fa-heart",
+        "title": "Interests",
+        "text": "Video & Photo Editing, designing banners and flyers, YouTube tutoring, playing piano and guitar",
+        "items": []
+      },
+      {
+        "id": "c9",
+        "icon": "fa-address-book",
+        "title": "References",
+        "items": [
+          {
+            "id": "c9-1",
+            "title": "Nyiransengimana Clementine",
+            "text": "Teacher of ICT, G.S N.D.B.C KINYABABA — +250 724 728 747"
+          },
+          {
+            "id": "c9-2",
+            "title": "Niyitegeka Valens",
+            "text": "Employee, Equity Bank Kinyinya/Batsinda — +250 781 548 206"
+          },
+          {
+            "id": "c9-3",
+            "title": "Niyonzima Jean Deudieu",
+            "text": "Teacher of Entrepreneurship, G.S N.D.B.C KINYABABA — +250 783 877 449"
+          }
+        ]
+      }
+    ],
+    "declaration": "I hereby declare that the information provided in this CV is true and correct to the best of my knowledge and belief. I take full responsibility for the accuracy and authenticity of the details mentioned above.",
+    "signature": "— Nayituriki Adolphe, Butare, 29 October 2025"
+  },
+  "labels": {
+    "visitSite": "Visit site",
+    "viewCode": "Code",
+    "serviceProjects": "See it in my work",
+    "serviceButton": "Ask about this service",
+    "downloadCv": "Download CV",
+    "readCv": "Read it here",
+    "openPdf": "Open the PDF"
   }
 }

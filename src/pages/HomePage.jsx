@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useContent } from '../lib/content.jsx'
+import { track } from '../lib/api.js'
 import Hero from '../components/Hero.jsx'
+import Facts from '../components/Facts.jsx'
 import Services from '../components/Services.jsx'
 import Projects from '../components/Projects.jsx'
 import CVSection from '../components/CVSection.jsx'
@@ -11,28 +13,35 @@ import Gallery from '../components/Gallery.jsx'
 import GetStartedSection from '../components/GetStartedSection.jsx'
 import Contact from '../components/Contact.jsx'
 
+const components = {
+  facts: Facts,
+  services: Services,
+  projects: Projects,
+  about: About,
+  cv: CVSection,
+  skills: Skills,
+  certifications: Certifications,
+  gallery: Gallery,
+  'get-started': GetStartedSection,
+  contact: Contact,
+}
+
 export default function HomePage() {
-  const location = useLocation()
+  const { sections } = useContent()
 
   useEffect(() => {
-    if (location.hash === '#contact') {
-      const el = document.getElementById('contact')
-      if (el) el.scrollIntoView({ behavior: 'smooth' })
-    }
-  }, [location])
+    track('view')
+    // The sections appear after the content loads, so follow a #link now
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
+  }, [])
 
   return (
     <main>
       <Hero />
-      <Services />
-      <Projects />
-      <CVSection />
-      <About />
-      <Skills />
-      <Certifications />
-      <Gallery />
-      <GetStartedSection />
-      <Contact />
+      {sections.filter((s) => s.visible && components[s.id]).map((section) => {
+        const Section = components[section.id]
+        return <Section key={section.id} section={section} />
+      })}
     </main>
   )
 }

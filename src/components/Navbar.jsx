@@ -1,11 +1,25 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { useContent } from '../lib/content.jsx'
 
 export default function Navbar() {
+  const { site, sections } = useContent()
   const [scrolled, setScrolled] = useState(false)
   const [collapsed, setCollapsed] = useState(true)
   const [active, setActive] = useState('home')
   const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark')
   const [aboutOpen, setAboutOpen] = useState(false)
+  const progressRef = useRef(null)
+
+  const visible = sections.filter((s) => s.visible)
+  const grouped = visible.filter((s) => s.menu === 'about')
+  // The About group sits where its first section is on the page
+  const items = [{ id: 'home', label: 'Home' }]
+  for (const s of visible) {
+    if (s.menu === 'top') items.push({ id: s.id, label: s.menuLabel || s.title })
+    else if (s === grouped[0]) items.push({ id: 'about-group', label: 'About', children: grouped })
+  }
+  const ids = ['home', ...visible.map((s) => s.id)].join(',')
+  const groupedIds = grouped.map((s) => s.id).join(',')
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
@@ -13,51 +27,37 @@ export default function Navbar() {
   }, [dark])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
     const onScroll = () => {
-      const sections = ['home', 'services', 'projects', 'about', 'cv', 'gallery', 'skills', 'certifications', 'get-started', 'contact']
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i])
-        if (el && el.getBoundingClientRect().top <= 120) {
-          if (['gallery', 'skills', 'certifications'].includes(sections[i])) setActive('about')
-          else setActive(sections[i])
-          break
-        }
-      }
+      setScrolled(window.scrollY > 60)
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
+      const passed = ids.split(',').filter((id) => document.getElementById(id)?.getBoundingClientRect().top <= 120)
+      const current = passed[passed.length - 1]
+      if (current) setActive(groupedIds.split(',').includes(current) ? 'about-group' : current)
     }
-    window.addEventListener('scroll', onScroll)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [ids, groupedIds])
 
-  const scrollTo = (id) => {
+  const go = (id) => (e) => {
+    e.preventDefault()
     setCollapsed(true)
     setAboutOpen(false)
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
-
-  const links = [
-    { id: 'home', label: 'Home' },
-    { id: 'services', label: 'Services' },
-    { id: 'projects', label: 'Projects' },
-  ]
 
   return (
     <nav className={`navbar navbar-expand-lg navbar-light custom-nav fixed-top${scrolled ? ' scrolled' : ''}`}>
       <div className="container">
-        <a className="navbar-brand" href="#home" onClick={(e) => { e.preventDefault(); scrollTo('home') }}>
+        <a className="navbar-brand" href="#home" onClick={go('home')}>
           <span className="brand-flag"><span></span><span></span><span></span></span>
           <span className="brand-text">
-            <span className="brand-main">ADOLPHE <span>N<span className="brand-dot"><span></span><span></span><span></span></span></span></span>
-            <span className="brand-sub">nayituriki</span>
+            <span className="brand-main">{site.brandMain}<span className="brand-dot"><span></span><span></span><span></span></span></span>
+            <span className="brand-sub">{site.brandSub}</span>
           </span>
         </a>
-        <div className="d-flex align-items-center gap-2">
+        <div className="d-flex align-items-center gap-2 nav-tools">
           <button
             className="theme-toggle"
             onClick={() => setDark(!dark)}
@@ -81,66 +81,53 @@ export default function Navbar() {
         </div>
         <div className={`collapse navbar-collapse${!collapsed ? ' show' : ''}`} id="navbarNav">
           <ul className="navbar-nav ms-auto">
-            {links.map((link) => (
-              <li className="nav-item" key={link.id}>
+            {items.map((item) => item.children ? (
+              <li
+                key={item.id}
+                className={`nav-item dropdown${aboutOpen ? ' show' : ''}`}
+                onMouseEnter={() => setAboutOpen(true)}
+                onMouseLeave={() => setAboutOpen(false)}
+                onFocus={() => setAboutOpen(true)}
+                onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setAboutOpen(false) }}
+              >
                 <a
-                  className={`nav-link${active === link.id ? ' active' : ''}`}
-                  href={`#${link.id}`}
-                  onClick={(e) => { e.preventDefault(); scrollTo(link.id) }}
+                  className={`nav-link dropdown-toggle${active === item.id ? ' active' : ''}`}
+                  href={`#${item.children[0].id}`}
+                  onClick={(e) => { e.preventDefault(); setAboutOpen(!aboutOpen) }}
+                  id="aboutDropdown"
+                  role="button"
+                  aria-expanded={aboutOpen}
                 >
-                  {link.label}
+                  {item.label}
+                </a>
+                <ul className={`dropdown-menu${aboutOpen ? ' show' : ''}`} aria-labelledby="aboutDropdown">
+                  {item.children.map((s) => (
+                    <li key={s.id}>
+                      <a className="dropdown-item" href={`#${s.id}`} onClick={go(s.id)}>
+                        <i className={`fa-solid ${s.icon || 'fa-circle'}`}></i>{s.menuLabel || s.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li className="nav-item" key={item.id}>
+                <a className={`nav-link${active === item.id ? ' active' : ''}`} href={`#${item.id}`} onClick={go(item.id)}>
+                  {item.label}
                 </a>
               </li>
             ))}
-            <li className={`nav-item dropdown${aboutOpen ? ' show' : ''}`}
-              onMouseEnter={() => setAboutOpen(true)}
-              onMouseLeave={() => setAboutOpen(false)}
-              onFocus={() => setAboutOpen(true)}
-              onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setAboutOpen(false) }}
-            >
-              <a
-                className={`nav-link dropdown-toggle${active === 'about' ? ' active' : ''}`}
-                href="#about"
-                onClick={(e) => { e.preventDefault(); setAboutOpen(!aboutOpen) }}
-                id="aboutDropdown"
-                role="button"
-                aria-expanded={aboutOpen}
-              >
-                About
-              </a>
-              <ul className={`dropdown-menu${aboutOpen ? ' show' : ''}`} aria-labelledby="aboutDropdown">
-                <li><a className="dropdown-item" href="#about" onClick={(e) => { e.preventDefault(); scrollTo('about') }}><i className="fa-solid fa-user"></i>About Me</a></li>
-                <li><a className="dropdown-item" href="#gallery" onClick={(e) => { e.preventDefault(); scrollTo('gallery') }}><i className="fa-solid fa-images"></i>Gallery</a></li>
-                <li><a className="dropdown-item" href="#skills" onClick={(e) => { e.preventDefault(); scrollTo('skills') }}><i className="fa-solid fa-code"></i>Skills</a></li>
-                <li><a className="dropdown-item" href="#certifications" onClick={(e) => { e.preventDefault(); scrollTo('certifications') }}><i className="fa-solid fa-certificate"></i>Certifications</a></li>
-              </ul>
-            </li>
-            <li className="nav-item" key="cv">
-              <a
-                className={`nav-link${active === 'cv' ? ' active' : ''}`}
-                href="#cv"
-                onClick={(e) => { e.preventDefault(); scrollTo('cv') }}
-              >
-                CV
-              </a>
-            </li>
-            <li className="nav-item" key="contact">
-              <a
-                className={`nav-link${active === 'contact' ? ' active' : ''}`}
-                href="#contact"
-                onClick={(e) => { e.preventDefault(); scrollTo('contact') }}
-              >
-                Contact
-              </a>
-            </li>
-            <li className="nav-item nav-cta-item">
-              <a className="nav-cta" href="#contact" onClick={(e) => { e.preventDefault(); scrollTo('contact') }}>
-                <i className="fa-solid fa-paper-plane"></i> Let's Talk
-              </a>
-            </li>
+            {site.menuButton && visible.some((s) => s.id === 'contact') && (
+              <li className="nav-item nav-cta-item">
+                <a className="nav-cta" href="#contact" onClick={go('contact')}>
+                  <i className="fa-solid fa-paper-plane"></i> {site.menuButton}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>
+      <span className="nav-progress" ref={progressRef} aria-hidden="true"></span>
     </nav>
   )
 }
