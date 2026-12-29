@@ -11,6 +11,7 @@ const KEEP_VERSIONS = 50
 const missing = (names) => names.filter((name) => !process.env[name])
 const text = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
 const isContent = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
+const hostOf = (url) => url.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '')
 const today = () => new Date().toISOString().slice(0, 10)
 
 const app = express()
@@ -20,9 +21,11 @@ app.use('/api', express.json({ limit: '2mb' }))
 // Everything under /api is private and uncached unless a route says otherwise
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store')
-  // Refuse writes sent from another website
+  // Refuse writes sent from another website. SITE_URL lists the website's own
+  // addresses, for when the API runs on a different host.
   const { origin, host } = req.headers
-  if (req.method !== 'GET' && origin && origin.replace(/^https?:\/\//, '') !== (req.headers['x-forwarded-host'] || host)) {
+  const own = [req.headers['x-forwarded-host'] || host, ...(process.env.SITE_URL || '').split(',').map(hostOf)]
+  if (req.method !== 'GET' && origin && !own.includes(hostOf(origin))) {
     return res.status(403).json({ error: 'Request blocked.' })
   }
   next()
@@ -30,7 +33,7 @@ app.use('/api', (req, res, next) => {
 
 // Counts attempts per visitor. The address is hashed and removed when the window ends.
 async function overLimit(req, name, limit, minutes) {
-  const ip = req.headers['x-real-ip'] || req.socket.remoteAddress || ''
+  const ip = req ? req.headers['x-real-ip'] || req.socket.remoteAddress || '' : 'everyone'
   const slot = Math.floor(Date.now() / (minutes * 60000))
   const id = crypto.createHmac('sha256', process.env.SESSION_SECRET).update(`${name}|${ip}|${slot}`).digest('hex')
   const entry = await (await getDb()).collection('rate_limits').findOneAndUpdate(
@@ -42,6 +45,8 @@ async function overLimit(req, name, limit, minutes) {
 }
 
 /* ─── Public ─── */
+
+app.get('/api/health', (req, res) => res.json({ ok: true }))
 
 app.get('/api/content', async (req, res) => {
   if (!process.env.MONGODB_URI) return res.json({ content: null })
@@ -89,7 +94,8 @@ app.post('/api/track', async (req, res) => {
 })
 
 app.post('/api/login', async (req, res) => {
-  if (await overLimit(req, 'login', 8, 15)) {
+  // The second limit covers everyone together, since addresses can be faked
+  if ((await overLimit(req, 'login', 8, 15)) || (await overLimit(null, 'login-all', 100, 15))) {
     return res.status(429).json({ error: 'Too many attempts. Please wait 15 minutes.' })
   }
   const password = req.body?.password
