@@ -1,40 +1,49 @@
-import { getData } from '../admin/dataStore.js'
+import { useContent } from '../lib/content.jsx'
+import Reveal from './Reveal.jsx'
+import SectionHead from './SectionHead.jsx'
 
-const levelLabel = (level) => {
-  if (level >= 90) return 'Expert'
-  if (level >= 75) return 'Advanced'
-  if (level >= 60) return 'Intermediate'
-  return 'Basic'
+const levels = [
+  { min: 90, label: 'Expert', bars: 4 },
+  { min: 75, label: 'Advanced', bars: 3 },
+  { min: 60, label: 'Intermediate', bars: 2 },
+  { min: 0, label: 'Basic', bars: 1 },
+]
+
+const levelOf = (value) => levels.find((l) => value >= l.min) || levels.at(-1)
+
+function Level({ value }) {
+  const { label, bars } = levelOf(value)
+  return (
+    <span className="skill-lvl">
+      {label}
+      <span className="skill-bars" aria-hidden="true">
+        {[1, 2, 3, 4].map((n) => <i key={n} className={n <= bars ? 'on' : ''}></i>)}
+      </span>
+    </span>
+  )
 }
 
-export default function Skills() {
-  const { skills: skillCategories } = getData()
+export default function Skills({ section }) {
+  const { skills: categories } = useContent()
 
   return (
-    <section id="skills">
+    <section id="skills" className="sec">
       <div className="container">
-        <h2 className="section-title text-center" style={{ display: 'block', textAlign: 'center' }}>Technical Skills</h2>
-        <p className="section-subtitle text-center">Technologies and tools I work with daily</p>
-        <div className="row justify-content-center">
-          <div className="col-md-10">
-            <div className="row g-3">
-              {skillCategories.map((cat, i) => (
-                <div className="col-md-4" key={i}>
-                  <div className="skill-category">
-                    <h3>{cat.title}</h3>
-                    <ul className="skill-list">
-                      {(cat.skills || []).map((skill, j) => (
-                        <li className="skill-list-item" key={j}>
-                          <span>{skill.name}</span>
-                          <span className="skill-level-label">{levelLabel(skill.level)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <SectionHead section={section} />
+        <div className="skill-cols">
+          {categories.map((cat, i) => (
+            <Reveal className="skill-col" key={cat.id} delay={i * 90}>
+              <h3>{cat.title}</h3>
+              <ul>
+                {(cat.skills || []).map((skill) => (
+                  <li key={skill.name}>
+                    <span>{skill.name}</span>
+                    <Level value={skill.level} />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
